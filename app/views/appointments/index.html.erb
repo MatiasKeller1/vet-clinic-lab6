@@ -2,7 +2,12 @@
 
 <div class="d-flex justify-content-between align-items-center mb-4">
   <h1><i class="bi bi-calendar-check-fill text-primary me-2"></i>Appointments</h1>
-  <span class="badge bg-dark fs-6"><%= @appointments.size %> total</span>
+  <div class="d-flex align-items-center gap-2">
+    <span class="badge bg-dark fs-6"><%= @appointments.size %> total</span>
+    <%= link_to new_appointment_path, class: "btn btn-primary" do %>
+      <i class="bi bi-plus-lg me-1"></i> New appointment
+    <% end %>
+  </div>
 </div>
 
 <div class="card shadow-sm border-0">
@@ -15,6 +20,7 @@
           <th>Vet</th>
           <th>Reason</th>
           <th>Status</th>
+          <th class="text-end" style="min-width: 180px;">Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -32,6 +38,17 @@
             </td>
             <td class="text-muted"><%= appointment.reason %></td>
             <td><%= status_badge(appointment) %></td>
+            <td class="text-end">
+              <%= link_to edit_appointment_path(appointment), class: "btn btn-sm btn-outline-primary me-1" do %>
+                <i class="bi bi-pencil"></i> Edit
+              <% end %>
+              <%= button_to appointment_path(appointment),
+                            method: :delete,
+                            form: { data: { turbo_confirm: "Delete this appointment?" } },
+                            class: "btn btn-sm btn-outline-danger d-inline" do %>
+                <i class="bi bi-trash"></i> Delete
+              <% end %>
+            </td>
           </tr>
         <% end %>
       </tbody>

@@ -13,7 +13,18 @@
       <h1 class="card-title mb-0">
         <i class="bi bi-calendar-check-fill text-primary me-2"></i>Appointment
       </h1>
-      <%= status_badge(@appointment) %>
+      <div class="d-flex gap-2 align-items-center">
+        <%= status_badge(@appointment) %>
+        <%= link_to edit_appointment_path(@appointment), class: "btn btn-outline-primary" do %>
+          <i class="bi bi-pencil"></i> Edit
+        <% end %>
+        <%= button_to appointment_path(@appointment),
+                      method: :delete,
+                      form: { data: { turbo_confirm: "Delete this appointment?" } },
+                      class: "btn btn-outline-danger" do %>
+          <i class="bi bi-trash"></i> Delete
+        <% end %>
+      </div>
     </div>
 
     <div class="row g-3">
@@ -37,22 +48,14 @@
       </div>
       <div class="col-md-6">
         <div class="d-flex align-items-center">
-          <% if @appointment.pet.species == "Dog" %>
-            <span class="me-3 fs-4">🐕</span>
-          <% elsif @appointment.pet.species == "Cat" %>
-            <span class="me-3 fs-4">🐈</span>
-          <% elsif @appointment.pet.species == "Rabbit" %>
-            <span class="me-3 fs-4">🐇</span>
-          <% else %>
-            <span class="me-3 fs-4">🐾</span>
-          <% end %>
+          <span class="me-3 fs-4"><%= species_emoji(@appointment.pet.species) %></span>
           <div>
             <small class="text-muted d-block">Pet</small>
             <strong>
               <%= link_to @appointment.pet.name, @appointment.pet, class: "text-decoration-none" %>
             </strong>
             <small class="text-muted">
-              (<%= @appointment.pet.species %> · Owner:
+              (<%= @appointment.pet.species.capitalize %> · Owner:
               <%= link_to full_name(@appointment.pet.owner), @appointment.pet.owner, class: "text-decoration-none" %>)
             </small>
           </div>
@@ -74,10 +77,15 @@
   </div>
 </div>
 
-<h4 class="mb-3">
-  <i class="bi bi-prescription2 text-primary me-2"></i>Treatments
-  <span class="badge rounded-pill bg-info ms-1"><%= @appointment.treatments.size %></span>
-</h4>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">
+    <i class="bi bi-prescription2 text-primary me-2"></i>Treatments
+    <span class="badge rounded-pill bg-info ms-1"><%= @appointment.treatments.size %></span>
+  </h4>
+  <%= link_to new_appointment_treatment_path(@appointment), class: "btn btn-success btn-sm" do %>
+    <i class="bi bi-plus-lg me-1"></i> New treatment
+  <% end %>
+</div>
 
 <% if @appointment.treatments.any? %>
   <div class="row g-3">
@@ -89,9 +97,21 @@
               <h5 class="mb-0">
                 <i class="bi bi-capsule text-success me-1"></i> <%= treatment.name %>
               </h5>
-              <small class="text-muted">
-                <i class="bi bi-clock me-1"></i><%= friendly_datetime(treatment.administered_at) %>
-              </small>
+              <div class="d-flex gap-2 align-items-center">
+                <small class="text-muted">
+                  <i class="bi bi-clock me-1"></i><%= friendly_datetime(treatment.administered_at) %>
+                </small>
+                <%= link_to edit_appointment_treatment_path(@appointment, treatment),
+                            class: "btn btn-sm btn-outline-primary" do %>
+                  <i class="bi bi-pencil"></i> Edit
+                <% end %>
+                <%= button_to appointment_treatment_path(@appointment, treatment),
+                              method: :delete,
+                              form: { data: { turbo_confirm: "Delete this treatment?" } },
+                              class: "btn btn-sm btn-outline-danger d-inline" do %>
+                  <i class="bi bi-trash"></i> Delete
+                <% end %>
+              </div>
             </div>
 
             <div class="row g-2 mt-2">
@@ -118,6 +138,6 @@
   </div>
 <% else %>
   <div class="alert alert-light border text-center">
-    <i class="bi bi-info-circle me-1"></i> No treatments were recorded for this appointment.
+    <i class="bi bi-info-circle me-1"></i> No treatments recorded for this appointment yet.
   </div>
 <% end %>

@@ -1,17 +1,7 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
-one:
-  appointment_id: 1
-  name: MyString
-  medication: MyString
-  dosage: MyString
-  notes: MyText
-  administered_at: 2026-04-09 16:44:59
-
-two:
-  appointment_id: 1
-  name: MyString
-  medication: MyString
-  dosage: MyString
-  notes: MyText
-  administered_at: 2026-04-09 16:44:59
+vaccination:
+  appointment: past_completed
+  name: Hexavalent vaccine
+  medication: Nobivac DHPPi+L
+  dosage: 1 ml subcutaneous
+  notes: Applied without adverse reactions
+  administered_at: <%= 1.month.ago + 15.minutes %>

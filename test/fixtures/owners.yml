@@ -1,15 +1,13 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+camila:
+  first_name: Camila
+  last_name: Fernandez
+  email: camila.fixture@example.com
+  phone: "+56 9 1111 1111"
+  address: Av. Example 123
 
-one:
-  first_name: MyString
-  last_name: MyString
-  email: MyString
-  phone: MyString
-  address: MyText
-
-two:
-  first_name: MyString
-  last_name: MyString
-  email: MyString
-  phone: MyString
-  address: MyText
+diego:
+  first_name: Diego
+  last_name: Martinez
+  email: diego.fixture@example.com
+  phone: "+56 9 2222 2222"
+  address: Av. Example 456

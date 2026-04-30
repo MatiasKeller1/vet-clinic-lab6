@@ -1,0 +1,37 @@
+<%# Nested form: the URL must include the parent appointment.
+    Passing [appointment, treatment] tells Rails to build the path
+    /appointments/:appointment_id/treatments[/:id]. %>
+
+<%= form_with(model: [appointment, treatment], class: "mb-4") do |f| %>
+  <%= render "shared/error_messages", object: treatment %>
+
+  <div class="mb-3">
+    <%= f.label :name, "Treatment name", class: "form-label" %>
+    <%= f.text_field :name, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :medication, class: "form-label" %>
+    <%= f.text_field :medication, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :dosage, class: "form-label" %>
+    <%= f.text_field :dosage, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :administered_at, class: "form-label" %>
+    <%= f.datetime_field :administered_at, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :notes, class: "form-label" %>
+    <%= f.text_area :notes, rows: 4, class: "form-control" %>
+  </div>
+
+  <div class="d-flex gap-2">
+    <%= f.submit class: "btn btn-primary" %>
+    <%= link_to "Cancel", appointment, class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>

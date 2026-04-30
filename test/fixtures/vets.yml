@@ -1,15 +1,13 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+andres:
+  first_name: Andres
+  last_name: Rojas
+  email: andres.fixture@vetclinic.cl
+  phone: "+56 2 1111 1111"
+  specialization: General Practice
 
-one:
-  first_name: MyString
-  last_name: MyString
-  email: MyString
-  phone: MyString
-  specialization: MyString
-
-two:
-  first_name: MyString
-  last_name: MyString
-  email: MyString
-  phone: MyString
-  specialization: MyString
+francisca:
+  first_name: Francisca
+  last_name: Perez
+  email: francisca.fixture@vetclinic.cl
+  phone: "+56 2 2222 2222"
+  specialization: Surgery

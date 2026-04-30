@@ -1,15 +1,13 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+past_completed:
+  pet: toby
+  vet: andres
+  date: <%= 1.month.ago %>
+  reason: Annual vaccination
+  status: 2  # completed
 
-one:
-  pet_id: 1
-  vet_id: 1
-  date: 2026-04-09 16:44:52
-  reason: MyString
-  status: 1
-
-two:
-  pet_id: 1
-  vet_id: 1
-  date: 2026-04-09 16:44:52
-  reason: MyString
-  status: 1
+upcoming_scheduled:
+  pet: luna
+  vet: andres
+  date: <%= 1.week.from_now %>
+  reason: Weight check
+  status: 0  # scheduled

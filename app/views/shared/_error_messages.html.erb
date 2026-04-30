@@ -1,0 +1,17 @@
+<%# Shared error display partial. Pass an ActiveRecord model as `object`:
+    <%= render "shared/error_messages", object: @owner %>
+%>
+
+<% if object.errors.any? %>
+  <div class="alert alert-danger" role="alert">
+    <h6 class="alert-heading mb-2">
+      <i class="bi bi-exclamation-triangle-fill me-1"></i>
+      <%= pluralize(object.errors.count, "error") %> prevented this record from being saved:
+    </h6>
+    <ul class="mb-0">
+      <% object.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

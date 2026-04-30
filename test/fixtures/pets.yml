@@ -1,17 +1,15 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+toby:
+  name: Toby
+  species: dog
+  breed: Golden Retriever
+  date_of_birth: 2020-05-14
+  weight: 28.5
+  owner: camila
 
-one:
-  name: MyString
-  species: MyString
-  breed: MyString
-  date_of_birth: 2026-04-09
-  weight: 9.99
-  owner_id: 1
-
-two:
-  name: MyString
-  species: MyString
-  breed: MyString
-  date_of_birth: 2026-04-09
-  weight: 9.99
-  owner_id: 1
+luna:
+  name: Luna
+  species: cat
+  breed: Siamese
+  date_of_birth: 2021-09-03
+  weight: 4.2
+  owner: diego

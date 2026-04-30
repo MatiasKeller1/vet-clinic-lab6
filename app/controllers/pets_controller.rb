@@ -1,8 +1,53 @@
 class PetsController < ApplicationController
+  before_action :set_pet, only: [:show, :edit, :update, :destroy]
+
+  # GET /pets
   def index
     @pets = Pet.includes(:owner).order(:name)
   end
+
+  # GET /pets/:id
   def show
+    # Eager load to avoid N+1 on the appointments table on the show page.
     @pet = Pet.includes(:owner, appointments: :vet).find(params[:id])
+  end
+
+  # GET /pets/new
+  def new
+    @pet = Pet.new
+  end
+
+  # GET /pets/:id/edit
+  def edit
+  end
+  def create
+    @pet = Pet.new(pet_params)
+    if @pet.save
+      redirect_to @pet, notice: "Pet was successfully created."
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def update
+    if @pet.update(pet_params)
+      redirect_to @pet, notice: "Pet was successfully updated."
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+  def destroy
+    @pet.destroy
+    redirect_to pets_path, notice: "Pet was successfully deleted."
+  end
+
+  private
+
+  def set_pet
+    @pet = Pet.find(params[:id])
+  end
+
+  def pet_params
+    params.require(:pet).permit(:name, :species, :breed, :date_of_birth, :weight, :owner_id)
   end
 end
